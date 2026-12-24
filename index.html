@@ -209,12 +209,29 @@
                             <i data-lucide="arrow-down-right" class="w-4 h-4 stroke-[2.5]"></i>
                         </a>
                         <a
-                            href="#contact"
+                            href="#office-tour"
                             class="w-full sm:w-auto px-8 py-4 rounded-xl glass hover:bg-white/10 text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition-colors"
                         >
                             <i data-lucide="play-circle" class="w-5 h-5 text-[#FFC700]"></i>
                             <span>See Abuja Office Tour</span>
                         </a>
+                    </div>
+
+                    <!-- Office Tour Video: autoplays muted (browsers block autoplay with sound); visitors can unmute via controls -->
+                    <div id="office-tour" class="w-full max-w-5xl mt-12 md:mt-16 scroll-mt-24 md:scroll-mt-28 rounded-2xl overflow-hidden border border-white/[0.12] bg-zinc-950 shadow-2xl aspect-video">
+                        <video
+                            id="office-tour-video"
+                            class="w-full h-full object-contain bg-black"
+                            src="office-tour.mp4"
+                            poster="office-tour-poster.jpg"
+                            autoplay
+                            muted
+                            loop
+                            playsinline
+                            controls
+                            preload="auto"
+                            aria-label="Ratel Homes Abuja office tour"
+                        ></video>
                     </div>
                 </div>
             </div>
@@ -409,45 +426,17 @@
         <section id="contact" class="w-full py-12 md:py-20 border-t border-white/[0.1]">
             <div class="fluid-container">
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 xl:gap-12 items-start">
-                    <!-- LEFT: Real Office Tour Video Placeholder Card -->
+                    <!-- LEFT: Physical Office Details -->
                     <div>
                         <span class="text-xs font-bold uppercase tracking-wider text-[#FFC700]">
-                            VERIFIED PHYSICAL OFFICE TOUR
+                            VERIFIED PHYSICAL OFFICE
                         </span>
                         <h2 class="font-display text-2xl sm:text-3xl xl:text-4xl font-bold text-white mt-2 mb-3">
-                            See Our Real Abuja Office
+                            Visit Our Real Abuja Office
                         </h2>
                         <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-6">
-                            Watch the official walkthrough of our headquarters at Kefiano Autos, Central Business District, Abuja. Do not deal with any agent outside this office.
+                            <a href="#office-tour" class="text-[#FFC700] font-semibold hover:underline">Watch the official walkthrough</a> of our headquarters at Kefiano Autos, Central Business District, Abuja. Do not deal with any agent outside this office.
                         </p>
-
-                        <!-- Responsive 16:9 Dark Video Placeholder Card -->
-                        <div class="relative rounded-2xl overflow-hidden border border-white/[0.12] bg-zinc-950 shadow-2xl aspect-video group">
-                            <img
-                                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
-                                alt="Ratel Homes Abuja Office Tour Preview"
-                                class="w-full h-full object-cover opacity-35 group-hover:scale-105 transition-transform duration-500"
-                            >
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#09090b]/95 via-[#09090b]/55 to-[#09090b]/40 flex flex-col items-center justify-center p-6 text-center">
-                                <button
-                                    type="button"
-                                    onclick="toggleVideoNote()"
-                                    aria-label="Play office tour preview"
-                                    class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#FFC700] hover:bg-amber-400 text-[#09090b] flex items-center justify-center shadow-2xl shadow-[#FFC700]/30 transition-transform group-hover:scale-110 cursor-pointer mb-4"
-                                >
-                                    <i data-lucide="play" class="w-7 h-7 sm:w-8 sm:h-8 fill-current ml-1"></i>
-                                </button>
-                                <p class="font-display font-bold text-base sm:text-lg text-white">
-                                    Official Abuja Office Walkthrough
-                                </p>
-                                <p class="text-xs sm:text-sm text-zinc-300 mt-1.5 max-w-md">
-                                    Drop in your local <code class="text-[#FFC700] bg-white/10 px-1.5 py-0.5 rounded">office-tour.mp4</code> or YouTube embed once deployed live on Vercel.
-                                </p>
-                                <div id="video-note" class="hidden mt-4 px-4 py-2.5 rounded-xl bg-black/80 border border-[#FFC700]/40 text-xs text-zinc-200 max-w-md animate-fade-up">
-                                    Ready for live deployment: replace this placeholder card with your <strong class="text-[#FFC700]">&lt;video src="office-tour.mp4" controls&gt;</strong> or YouTube iframe.
-                                </div>
-                            </div>
-                        </div>
 
                         <p class="text-sm text-zinc-400 mt-4 flex items-center gap-2">
                             <i data-lucide="instagram" class="w-4 h-4 text-[#FFC700]"></i>
@@ -622,7 +611,6 @@
             {
                 id: '500 sqm',
                 title: '500 sqm — Fully Detached',
-                price: '₦16,000,000',
                 statusBadge: 'Sold Out / Waitlist',
                 statusClass: 'bg-[#dc2626] text-white',
                 selectValue: '500 sqm Waitlist',
@@ -633,7 +621,6 @@
             {
                 id: '250 sqm',
                 title: '250 sqm — Semi-Detached',
-                price: '₦8,000,000',
                 statusBadge: 'Fast Selling',
                 statusClass: 'bg-[#FFC700] text-[#09090b]',
                 selectValue: '250 sqm',
@@ -644,7 +631,6 @@
             {
                 id: '170 sqm',
                 title: '170 sqm — Terrace',
-                price: '₦4,000,000',
                 statusBadge: 'Available',
                 statusClass: 'bg-[#16a34a] text-white',
                 selectValue: '170 sqm',
@@ -660,9 +646,17 @@
             if (window.lucide) lucide.createIcons();
         }
 
-        function toggleVideoNote() {
-            const note = document.getElementById('video-note');
-            if (note) note.classList.toggle('hidden');
+        // Fallback for browsers that ignore the autoplay attribute (e.g. low-power mode):
+        // try to start now, then again on the visitor's first interaction.
+        function startOfficeTour() {
+            const video = document.getElementById('office-tour-video');
+            video.muted = true;
+            const events = ['touchend', 'click', 'keydown'];
+            const stop = () => events.forEach(e => document.removeEventListener(e, tryPlay));
+            const tryPlay = () => video.play().catch(() => {});
+            video.addEventListener('playing', stop, { once: true });
+            events.forEach(e => document.addEventListener(e, tryPlay, { passive: true }));
+            tryPlay();
         }
 
         function renderPlots() {
@@ -693,7 +687,6 @@
 
                     <div class="p-6 flex-grow flex flex-col justify-between">
                         <div>
-                            <p class="font-display text-2xl xl:text-3xl font-extrabold text-[#FFC700] mb-1">${plot.price}</p>
                             <h3 class="font-display font-bold text-lg xl:text-xl text-white mb-1.5">${plot.title}</h3>
                             <p class="text-xs font-medium text-emerald-400 mb-3">${plot.specs}</p>
                             <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-6">${plot.desc}</p>
@@ -754,6 +747,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             renderPlots();
             initIcons();
+            startOfficeTour();
 
             document.querySelectorAll('.filter-tab').forEach(btn => {
                 btn.addEventListener('click', () => setFilter(btn.dataset.filter));
